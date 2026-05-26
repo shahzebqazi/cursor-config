@@ -1,0 +1,40 @@
+# Template: expected clones under ~/Git
+# Copy to your private anchor repo and replace YOUR_* placeholders.
+
+version: 1
+
+machines:
+  laptop:
+    root: ~/Git
+    required:
+      - name: cursor-config
+        remote: https://github.com/shahzebqazi/cursor-config.git
+        visibility: public
+      - name: cursor-agents
+        remote: https://github.com/shahzebqazi/cursor-agents.git
+        visibility: public
+        submodule: true
+      - name: mac-config
+        remote: https://github.com/shahzebqazi/mac-config.git
+        visibility: public
+      - name: my-cursor-config
+        remote: git@github.com:YOUR_USER/my-cursor-config.git
+        visibility: private
+      - name: my-mac-config
+        remote: git@github.com:YOUR_USER/my-mac-config.git
+        visibility: private
+
+  homelab:
+    root: ~/Git
+    required:
+      - name: my-pi-server-config
+        remote: git@github.com:YOUR_USER/my-pi-server-config.git
+        visibility: private
+        sync_role: anchor
+      - name: cursor-agents
+        pull_only: true
+      - name: my-cursor-config
+        pull_only: false
+
+deprecated_roots:
+  - ~/Code
